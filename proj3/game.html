@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 10px;
+  background: #f2f2f2;
+  width: 200px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Hidden div */
+.hover-box {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #4caf50;
+  color: white;
+  padding: 10px;
+  width: 200px;
+}
+
+/* Show div on hover */
+li:hover .hover-box {
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<ul>
+  <li>
+    Hover me
+    <div class="hover-box">
+      This div appears on hover
+    </div>
+  </li>
+
+  <li>
+    Another item
+    <div class="hover-box">
+      More info here
+    </div>
+  </li>
+</ul>
+
+</body>
+</html>

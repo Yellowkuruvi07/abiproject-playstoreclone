@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Play Books</title>
+
+  <!-- Font Awesome (Stable) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Roboto, Arial, sans-serif;
+      overflow-x: hidden;
+      padding-top: 64px; /* FIX for fixed header */
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      width: 100%;
+      height: 64px;
+      background: white;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      height: 40px;
+    }
+
+    .play-store {
+      font-size: 20px;
+      margin-left: 10px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      margin-left: 30px;
+    }
+
+    nav a {
+      margin-left: 30px;
+      color: #2e2e2e;
+      text-decoration: none;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: #06b4ff;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #06b4ff;
+    }
+
+    nav a:hover::after,
+    nav a.line::after {
+      width: 100%;
+    }
+
+    /* ================= SEARCH ================= */
+    .Search {
+      margin-left: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .Searchinput {
+      width: 0;
+      border: none;
+      outline: none;
+      transition: 0.4s;
+      padding: 8px;
+    }
+
+    .Search:focus-within .Searchinput {
+      width: 300px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .searchbutton {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .help {
+      margin-left: 20px;
+    }
+
+    .circle {
+      width: 22px;
+      height: 22px;
+      background: #925607;
+      border-radius: 50%;
+      color: white;
+      display: grid;
+      place-items: center;
+      margin-left: 20px;
+    }
+
+    /* ================= FILTER BUTTONS ================= */
+    .btn-list {
+      display: flex;
+      gap: 20px;
+      margin: 40px 0 0 130px;
+    }
+
+    .drop,
+    .window {
+      position: relative;
+      background: #89bfe1;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #035282;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hover-box,
+    .hover-box-1 {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 230px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      display: none;
+      padding: 10px 0;
+    }
+
+    .drop:hover .hover-box,
+    .window:hover .hover-box-1 {
+      display: block;
+    }
+
+    .hover-box p,
+    .hover-box-1 p {
+      padding: 8px 20px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .hover-box p:hover,
+    .hover-box-1 p:hover {
+      background: #f1f1f1;
+    }
+
+    /* ================= CONTENT ================= */
+    .para2 {
+      margin: 50px 0 10px 50px;
+      font-size: 22px;
+    }
+
+    .para3 {
+      margin-left: 50px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .container-1 {
+      display: flex;
+      gap: 20px;
+      margin: 30px 0 60px 130px;
+    }
+
+    .card-1 {
+      width: 180px;
+      border-radius: 10px;
+      transition: 0.3s;
+      padding-bottom: 10px;
+    }
+
+    .card-1:hover {
+      background: #dedede;
+    }
+
+    .card-img {
+      width: 150px;
+      height: 230px;
+      object-fit: cover;
+      margin: 10px 15px;
+      border-radius: 6px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-title {
+      font-size: 14px;
+      margin-left: 10px;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .discounted-price {
+      font-size: 14px;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-left">
+      <img src="./play-store logo.jpg" class="logo" alt="Play Store" />
+      <div class="play-store">Google Play</div>
+    </div>
+
+    <nav>
+      <a href="./index.html">Games</a>
+      <a href="./app.html">Apps</a>
+      <a href="./book.html" class="line">Books</a>
+      <a href="./children.html">Children</a>
+    </nav>
+
+    <div class="Search">
+      <input type="search" placeholder="Search apps & games" class="Searchinput" />
+      <button class="searchbutton">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+    <img src="./help_24dp.png" class="help" width="20" />
+    <div class="circle">A</div>
+  </header>
+
+  <p class="para2">Top sellers</p>
+  <p class="para3">Most popular on Google Play</p>
+
+  <div class="container-1">
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+  
+  
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+  </div>
+    <div class="container-1">
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+  
+  
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+    <div class="card-1">
+      <img src="./mind img.jpg" class="card-img" />
+      <p class="game-title">Change Your Mindset</p>
+      <p class="game-title">
+        4.4 <i class="fa-solid fa-star"></i>
+        <span class="original-price">₹125</span>
+        <span class="discounted-price">₹76</span>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
